@@ -1,0 +1,19 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>📱 Подтверждение записи</h2>
+    <p>Введите код из SMS</p>
+    <div style="background:#f8fafc; padding:16px; border-radius:12px; margin:20px 0;">
+        <p><strong>Дата:</strong> {{ slot.date|date:"d.m.Y" }}<br><strong>Время:</strong> {{ slot.time_start|time:"H:i" }}<br><strong>Врач:</strong> {{ slot.doctor.user.get_full_name }}<br><strong>Телефон:</strong> {{ appointment.patient.phone }}</p>
+    </div>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group"><input type="text" name="code" class="form-input" placeholder="Код из SMS" maxlength="6" autofocus required></div>
+        <div class="form-actions">
+            <a href="{% url 'patient_appointments' %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">Подтвердить</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

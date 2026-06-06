@@ -1,0 +1,17 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>📝 Протокол осмотра</h2>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group"><label>Жалобы *</label><textarea name="complaints" class="form-textarea" rows="3" required></textarea></div>
+        <div class="form-group"><label>Анамнез (история травм) *</label><textarea name="anamnesis" class="form-textarea" rows="3" required></textarea></div>
+        <div class="form-group"><label>Диагноз *</label><textarea name="diagnosis" class="form-textarea" rows="2" required></textarea></div>
+        <div class="form-actions">
+            <a href="{% url 'doctor_emc' patient.id %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">Сохранить протокол</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

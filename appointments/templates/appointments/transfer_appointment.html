@@ -1,0 +1,205 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<style>
+    .transfer-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .transfer-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    
+    .transfer-header {
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        padding: 24px 28px;
+        color: white;
+    }
+    
+    .transfer-header h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    
+    .transfer-header p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+    
+    .old-appointment {
+        background: #f8fafc;
+        padding: 16px 20px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .old-title {
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .old-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    
+    .old-detail {
+        background: white;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 13px;
+        color: #1e293b;
+    }
+    
+    .slots-section {
+        padding: 20px;
+    }
+    
+    .date-group {
+        margin-bottom: 24px;
+        border-left: 3px solid #2563eb;
+        padding-left: 16px;
+    }
+    
+    .date-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .date-badge {
+        background: #eef2ff;
+        color: #2563eb;
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+    }
+    
+    .slots-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .slot-btn {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 10px 20px;
+        border-radius: 40px;
+        text-decoration: none;
+        color: #1e293b;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+    
+    .slot-btn:hover {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .empty-slots {
+        text-align: center;
+        padding: 40px;
+        color: #94a3b8;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        padding: 16px 20px 24px;
+        border-top: 1px solid #e2e8f0;
+        background: #fafbfc;
+    }
+    
+    .btn-cancel {
+        flex: 1;
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px;
+        border-radius: 40px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .btn-cancel:hover {
+        background: #e2e8f0;
+    }
+    
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: #64748b;
+    }
+</style>
+
+<div class="transfer-container">
+    <div class="transfer-card">
+        <div class="transfer-header">
+            <h1>🔄 Перенос записи</h1>
+            <p>Выберите новое время для приёма</p>
+        </div>
+        
+        <div class="old-appointment">
+            <div class="old-title">Текущая запись:</div>
+            <div class="old-details">
+                <span class="old-detail">📅 {{ old_slot.date|date:"d.m.Y" }}</span>
+                <span class="old-detail">🕐 {{ old_slot.time_start|time:"H:i" }}</span>
+                <span class="old-detail">👨‍⚕️ {{ old_slot.doctor.user.get_full_name }}</span>
+                <span class="old-detail">🏥 {{ old_slot.doctor.specialization }}</span>
+            </div>
+        </div>
+        
+        <div class="slots-section">
+            {% if free_slots %}
+                {% regroup free_slots by date as slots_by_date %}
+                {% for date_group in slots_by_date %}
+                    <div class="date-group">
+                        <div class="date-title">
+                            <span class="date-badge">{{ date_group.grouper|date:"l"|slice:":3"|upper }}</span>
+                            <span>{{ date_group.grouper|date:"d.m.Y" }}</span>
+                        </div>
+                        <div class="slots-grid">
+                            {% for slot in date_group.list %}
+                                <form method="post" action="{% url 'transfer_select_slot' appointment.id %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="new_slot_id" value="{{ slot.id }}">
+                                    <button type="submit" class="slot-btn">
+                                        🕐 {{ slot.time_start|time:"H:i" }}
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-slots">
+                    <div style="font-size: 48px; margin-bottom: 12px;">📭</div>
+                    <div>Нет свободных слотов для переноса</div>
+                    <div style="font-size: 13px; margin-top: 8px;">Попробуйте позже или выберите другого врача</div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{% url 'my_appointments' %}" class="btn-cancel">← Отмена</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<style>
+    .schedule-table {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+        background: #f8fafc;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    .status-free {
+        color: #27ae60;
+        font-weight: 500;
+    }
+    .status-blocked {
+        color: #f39c12;
+        font-weight: 500;
+    }
+    .status-busy {
+        color: #e74c3c;
+        font-weight: 500;
+    }
+</style>
+
+<h1>📅 Расписание приема</h1>
+<div class="subtitle">{{ schedule.0.date|date:"d.m.Y"|default:"Сегодня" }}</div>
+
+<div class="schedule-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Время</th>
+                <th>Пациент</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in schedule %}
+            <tr>
+                <td>{{ slot.time_start|time:"H:i" }} - {{ slot.time_end|time:"H:i" }}</td>
+                <td>{% if slot.patient %}{{ slot.patient.full_name }}{% else %}—{% endif %}</td>
+                <td>
+                    {% if slot.status == 'free' %}
+                        <span class="status-free">🟢 Свободно</span>
+                    {% elif slot.status == 'blocked_temp' %}
+                        <span class="status-blocked">🟡 Временно заблокировано</span>
+                    {% elif slot.status == 'busy' %}
+                        <span class="status-busy">🔴 Занято</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Нет слотов на сегодня</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

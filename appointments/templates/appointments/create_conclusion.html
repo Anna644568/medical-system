@@ -1,0 +1,28 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>📑 Медицинское заключение</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group"><label>Шаблон заключения</label><select name="template" class="form-select"><option>Стандартная форма допуска</option></select></div>
+        <div style="background:#f8fafc; padding:16px; border-radius:12px; margin:20px 0;">
+            <div class="form-group"><label>ФИО (автозаполнение)</label><input type="text" value="{{ patient.full_name }}" class="form-input" readonly></div>
+            <div class="form-group"><label>Вид спорта (автозаполнение)</label><input type="text" value="{{ patient.sport_type }}" class="form-input" readonly></div>
+            <div class="form-group"><label>Диагноз (автозаполнение)</label><input type="text" value="{{ protocol.diagnosis }}" class="form-input" readonly></div>
+            <div class="form-group"><label>Срок действия (авторасчет)</label><input type="text" value="{% if valid_until %}{{ valid_until|date:'d.m.Y' }}{% else %}—{% endif %}" class="form-input" readonly></div>
+        </div>
+        <div class="form-group"><label>Статус допуска</label>
+            <select name="result" class="form-select" required>
+                <option value="">Выберите статус</option>
+                <option value="admitted" {% if status == 'admitted' %}selected{% endif %}>✅ Допущен</option>
+                <option value="not_admitted" {% if status == 'not_admitted' %}selected{% endif %}>❌ Не допущен</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <a href="{% url 'doctor_emc' patient.id %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">Сохранить заключение</button>
+            <button type="button" onclick="window.print()" class="btn btn-secondary">Печать</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

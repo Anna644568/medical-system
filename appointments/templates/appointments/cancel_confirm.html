@@ -1,0 +1,16 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>❓ Подтверждение отмены</h2>
+    <div style="background:#f8fafc; padding:16px; border-radius:12px; margin:20px 0;">
+        <p><strong>Дата:</strong> {{ slot.date|date:"d.m.Y" }}<br><strong>Время:</strong> {{ slot.time_start|time:"H:i" }}<br><strong>Врач:</strong> {{ slot.doctor.user.get_full_name }}<br><strong>Специализация:</strong> {{ slot.doctor.specialization }}</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a href="{% url 'patient_appointments' %}" class="btn btn-secondary">Вернуться</a>
+            <button type="submit" class="btn btn-danger">Да, отменить</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

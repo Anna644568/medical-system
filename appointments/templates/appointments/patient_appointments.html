@@ -1,0 +1,57 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div style="background: linear-gradient(135deg, #1a3a6e 0%, #0d2b4f 100%); border-radius: 20px; padding: 30px; margin-bottom: 28px; color: white;">
+    <h1 style="color: white; margin-bottom: 8px;">🏥 Добро пожаловать!</h1>
+    <p>Здесь вы можете записаться на приём к врачу, а также просмотреть, отменить или перенести уже существующие записи.</p>
+    <div style="display: inline-block; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 30px; margin-top: 12px;">ГБУЗ «Иркутский областной врачебно-физкультурный диспансер»</div>
+</div>
+
+<div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 28px;">
+    <h3>📋 Управление моими записями</h3>
+    <form method="post" style="display: flex; gap: 12px; flex-wrap: wrap;">
+        {% csrf_token %}
+        <input type="text" name="phone" placeholder="Введите номер телефона" value="{{ phone|default:'' }}" style="flex:1; padding: 12px; border-radius: 12px; border:1px solid #cbd5e1;">
+        <button type="submit" class="btn btn-primary">Найти мои записи</button>
+    </form>
+</div>
+
+{% if active_records %}
+    <h2>📋 Мои активные записи</h2>
+    {% for record in active_records %}
+    <div style="background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div><strong>{{ record.slot.date|date:"d.m.Y" }} {{ record.slot.time_start|time:"H:i" }}</strong><br>{{ record.slot.doctor.user.get_full_name }} ({{ record.slot.doctor.specialization }})</div>
+        <div>
+            <a href="{% url 'cancel_appointment' record.id %}" class="btn btn-danger">Отменить запись</a>
+            <a href="{% url 'transfer_select_slot' record.id %}" class="btn btn-secondary">Перенести запись</a>
+        </div>
+    </div>
+    {% endfor %}
+{% elif phone %}
+    <p>Нет активных записей для номера {{ phone }}</p>
+{% endif %}
+
+<hr>
+
+<h2>🕐 Запись на приём</h2>
+{% regroup free_slots by doctor as doctors_list %}
+{% for doctor_group in doctors_list %}
+<div style="border:1px solid #e2e8f0; border-radius: 14px; margin-bottom: 16px;">
+    <div style="background:#f8fafc; padding: 12px 16px;"><strong>{{ doctor_group.grouper.user.get_full_name }}</strong><br><span style="font-size:13px; color:#64748b;">{{ doctor_group.grouper.specialization }}</span></div>
+    <div style="padding: 12px 16px;">
+        {% regroup doctor_group.list by date as slots_by_date %}
+        {% for date_group in slots_by_date %}
+            <div style="margin-bottom: 16px;">
+                <div style="font-weight:600; margin-bottom:8px;">{{ date_group.grouper|date:"d.m.Y" }} ({{ date_group.grouper|date:"l"|slice:":3" }})</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    {% for slot in date_group.list %}
+                        <a href="{% url 'patient_data_form' slot.id %}" class="btn btn-primary" style="padding:6px 14px;">{{ slot.time_start|time:"H:i" }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<p>Нет доступных слотов для записи</p>
+{% endfor %}
+{% endblock %}

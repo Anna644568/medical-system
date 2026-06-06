@@ -1,0 +1,22 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<h2>🔄 Выбор нового слота</h2>
+<div style="background:#f8fafc; padding:16px; border-radius:12px; margin-bottom:24px;">
+    <p><strong>Текущая запись:</strong> {{ old_slot.date|date:"d.m.Y" }} {{ old_slot.time_start|time:"H:i" }}<br>{{ old_slot.doctor.user.get_full_name }} ({{ old_slot.doctor.specialization }})</p>
+</div>
+<form method="post">
+    {% csrf_token %}
+    {% regroup free_slots by date as slots_by_date %}
+    {% for date_group in slots_by_date %}
+        <div style="margin-bottom: 20px;">
+            <div style="font-weight:600; margin-bottom:10px;">{{ date_group.grouper|date:"d.m.Y" }} ({{ date_group.grouper|date:"l" }})</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                {% for slot in date_group.list %}
+                    <button type="submit" name="new_slot_id" value="{{ slot.id }}" class="btn btn-primary" style="padding:6px 16px;">{{ slot.time_start|time:"H:i" }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+    <a href="{% url 'patient_appointments' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,602 @@
+/* ===== ПЕРЕМЕННЫЕ ===== */
+:root {
+    --primary: #0d6efd;
+    --primary-dark: #0b5ed7;
+    --primary-light: #e8f0fe;
+    --secondary: #6c757d;
+    --success: #198754;
+    --success-light: #d1e7dd;
+    --danger: #dc3545;
+    --danger-light: #f8d7da;
+    --warning: #ffc107;
+    --warning-light: #fff3cd;
+    --info: #0dcaf0;
+    --dark: #212529;
+    --gray: #6c757d;
+    --gray-light: #f8f9fa;
+    --gray-border: #dee2e6;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.navbar {
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.brand-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 2px;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    color: var(--gray);
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+.main-content {
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 32px;
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 32px;
+    border-left: 3px solid var(--primary);
+    padding-left: 12px;
+}
+
+/* ===== КАРТОЧКА ВРАЧА ===== */
+.doctor-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid var(--gray-border);
+}
+
+.doctor-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.doctor-header {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gray-light) 100%);
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.doctor-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.doctor-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.doctor-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.doctor-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.doctor-spec-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.slots-container {
+    padding: 20px 24px;
+    background: var(--white);
+}
+
+.slots-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray);
+    margin-bottom: 16px;
+}
+
+.slots-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.slot-btn {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slot-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.slot-date {
+    font-size: 11px;
+    color: var(--gray);
+    margin-left: 4px;
+}
+
+/* ===== КАРТОЧКА ЗАПИСИ ===== */
+.appointment-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-border);
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    transition: all 0.2s;
+}
+
+.appointment-card:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary-light);
+}
+
+.appointment-date-badge {
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.appointment-day {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.appointment-month {
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+}
+
+.appointment-time {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--dark);
+}
+
+.appointment-doctor {
+    flex: 1;
+}
+
+.appointment-doctor-name {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.appointment-spec {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.appointment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--gray-border);
+    color: var(--gray);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+/* ===== ФИЛЬТР ===== */
+.filter-bar {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 16px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border: 1px solid var(--gray-border);
+}
+
+.filter-label {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.filter-select {
+    padding: 10px 16px;
+    border: 1px solid var(--gray-border);
+    border-radius: 40px;
+    font-size: 14px;
+    background: white;
+    min-width: 200px;
+}
+
+/* ===== СТРАНИЦА ВРАЧА - ВЫБОР ВРАЧА ===== */
+.doctor-selector {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 32px;
+    border: 1px solid var(--gray-border);
+}
+
+.doctor-selector-title {
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--dark);
+}
+
+.doctor-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.doctor-btn {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    min-width: 200px;
+}
+
+.doctor-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.doctor-btn.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.doctor-btn.selected .doctor-btn-spec {
+    color: rgba(255,255,255,0.8);
+}
+
+.doctor-btn-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.doctor-btn-spec {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
+.doctor-stats {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
+}
+
+/* ===== ПАЦИЕНТЫ ВРАЧА ===== */
+.patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.patient-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-border);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.patient-time {
+    background: var(--gray-light);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.patient-info {
+    flex: 1;
+}
+
+.patient-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.patient-details {
+    font-size: 12px;
+    color: var(--gray);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ===== ФОРМЫ ===== */
+.form-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-border);
+    padding: 32px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* ===== ПУСТЫЕ СОСТОЯНИЯ ===== */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-border);
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-text {
+    color: var(--gray);
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .navbar-container {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 16px;
+        gap: 12px;
+    }
+    
+    .main-content {
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .doctor-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .appointment-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .appointment-actions {
+        width: 100%;
+    }
+    
+    .doctor-buttons {
+        flex-direction: column;
+    }
+    
+    .doctor-btn {
+        width: 100%;
+    }
+}

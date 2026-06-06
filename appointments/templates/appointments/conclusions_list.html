@@ -1,0 +1,22 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<h1>📑 Медицинские заключения</h1>
+<table>
+    <thead><tr><th>Пациент</th><th>Вид спорта</th><th>Диагноз</th><th>Дата выдачи</th><th>Результат</th><th>Срок действия</th><th></th></tr></thead>
+    <tbody>
+        {% for conclusion in conclusions %}
+        <tr>
+            <td>{{ conclusion.protocol.card.patient.full_name }}</td>
+            <td>{{ conclusion.protocol.card.patient.sport_type }}</td>
+            <td>{{ conclusion.protocol.diagnosis|truncatechars:30 }}</td>
+            <td>{{ conclusion.issued_date|date:"d.m.Y" }}</td>
+            <td>{% if conclusion.result == 'admitted' %}✅ Допущен{% else %}❌ Не допущен{% endif %}</td>
+            <td>{% if conclusion.valid_until %}{{ conclusion.valid_until|date:"d.m.Y" }}{% else %}—{% endif %}</td>
+            <td><a href="{% url 'view_conclusion' conclusion.id %}" class="btn btn-primary btn-sm">Открыть</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Нет заключений</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

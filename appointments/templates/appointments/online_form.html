@@ -1,0 +1,309 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<style>
+    /* Стили для главной страницы записи */
+    .hero-section {
+        background: linear-gradient(135deg, #1a3a6e 0%, #0d2b4f 100%);
+        border-radius: 24px;
+        padding: 32px 28px;
+        margin-bottom: 32px;
+        color: white;
+        text-align: center;
+    }
+    .hero-icon {
+        font-size: 56px;
+        margin-bottom: 12px;
+    }
+    .hero-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+    .hero-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .steps {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+    }
+    .step-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        flex: 1;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+    }
+    .step-number {
+        width: 36px;
+        height: 36px;
+        background: #1a3a6e;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin: 0 auto 12px;
+    }
+    .step-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+    .step-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+    .step-desc {
+        font-size: 13px;
+        color: #64748b;
+    }
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 24px 0 16px;
+        color: #1e293b;
+    }
+    .doctor-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 16px;
+        overflow: hidden;
+    }
+    .doctor-header {
+        background: #f8fafc;
+        padding: 14px 20px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        cursor: pointer;
+    }
+    .doctor-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .doctor-avatar {
+        width: 48px;
+        height: 48px;
+        background: #1a3a6e;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+    }
+    .doctor-name {
+        font-weight: 700;
+        font-size: 16px;
+    }
+    .doctor-spec {
+        font-size: 13px;
+        color: #64748b;
+    }
+    .slots-count {
+        background: #eef2ff;
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 13px;
+    }
+    .toggle-icon {
+        font-size: 16px;
+        color: #94a3b8;
+        transition: transform 0.2s;
+    }
+    .doctor-card.expanded .toggle-icon {
+        transform: rotate(180deg);
+    }
+    .slots-container {
+        display: none;
+        padding: 16px 20px;
+        background: white;
+    }
+    .doctor-card.expanded .slots-container {
+        display: block;
+    }
+    .date-group {
+        margin-bottom: 20px;
+    }
+    .date-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1a3a6e;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .date-badge {
+        background: #eef2ff;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+    .time-slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .time-slot {
+        background: #f1f5f9;
+        padding: 6px 16px;
+        border-radius: 30px;
+        text-decoration: none;
+        color: #1e293b;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+    .time-slot:hover {
+        background: #3498db;
+        color: white;
+    }
+    .empty-slots {
+        text-align: center;
+        padding: 30px;
+        color: #94a3b8;
+    }
+    .filter-bar {
+        background: white;
+        border-radius: 16px;
+        padding: 12px 20px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        border: 1px solid #e2e8f0;
+    }
+    .filter-select {
+        padding: 8px 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 30px;
+        background: white;
+    }
+    @media (max-width: 640px) {
+        .hero-title {
+            font-size: 22px;
+        }
+        .steps {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<script>
+    function toggleDoctor(cardId) {
+        const card = document.getElementById(cardId);
+        card.classList.toggle('expanded');
+    }
+</script>
+
+<!-- Приветственный блок -->
+<div class="hero-section">
+    <div class="hero-icon">🏥</div>
+    <div class="hero-title">Добро пожаловать!</div>
+    <div class="hero-subtitle">
+        Онлайн-запись на приём к врачам спортивной медицины<br>
+        ГБУЗ «Иркутский областной врачебно-физкультурный диспансер»
+    </div>
+</div>
+
+<!-- Как записаться (три шага) -->
+<div class="steps">
+    <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-icon">👨‍⚕️</div>
+        <div class="step-title">Выберите врача</div>
+        <div class="step-desc">Нажмите на карточку врача, чтобы увидеть свободное время</div>
+    </div>
+    <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-icon">📅</div>
+        <div class="step-title">Выберите дату и время</div>
+        <div class="step-desc">Нажмите на удобный временной слот</div>
+    </div>
+    <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">Подтвердите по SMS</div>
+        <div class="step-desc">Введите код из SMS — и запись будет подтверждена</div>
+    </div>
+</div>
+
+<!-- Фильтр -->
+<div class="filter-bar">
+    <span style="font-weight: 500;">🔍 Фильтр по специализации:</span>
+    <form method="get" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <select name="specialization" onchange="this.form.submit()" class="filter-select">
+            <option value="">Все специализации</option>
+            {% for spec in specializations %}
+                <option value="{{ spec }}" {% if selected_specialization == spec %}selected{% endif %}>
+                    {{ spec }}
+                </option>
+            {% endfor %}
+        </select>
+        {% if selected_specialization %}
+            <a href="{% url 'online_form' %}" style="color: #2563eb; text-decoration: none;">Сбросить</a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Список врачей -->
+<div class="section-title">👨‍⚕️ Выберите специалиста</div>
+
+<div class="doctors-grid">
+    {% for doctor_data in doctors_with_slots %}
+        <div class="doctor-card" id="doctor_{{ forloop.counter }}">
+            <div class="doctor-header" onclick="toggleDoctor('doctor_{{ forloop.counter }}')">
+                <div class="doctor-info">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <div>
+                        <div class="doctor-name">{{ doctor_data.doctor.user.get_full_name }}</div>
+                        <div class="doctor-spec">{{ doctor_data.doctor.specialization }}</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span class="slots-count">{{ doctor_data.slots|length }} слотов</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="slots-container">
+                {% if doctor_data.slots_by_date %}
+                    {% for date_group in doctor_data.slots_by_date %}
+                        <div class="date-group">
+                            <div class="date-title">
+                                <span class="date-badge">{{ date_group.date|date:"l"|slice:":3"|upper }}</span>
+                                <span>{{ date_group.date|date:"d.m.Y" }}</span>
+                            </div>
+                            <div class="time-slots">
+                                {% for slot in date_group.slots %}
+                                    <a href="{% url 'patient_data_form' slot.id %}" class="time-slot">
+                                        {{ slot.time_start|time:"H:i" }}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-slots">📭 Нет свободных слотов на ближайшие дни</div>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-slots" style="background: white; border-radius: 16px; border: 1px solid #e2e8f0;">
+            Нет доступных врачей
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

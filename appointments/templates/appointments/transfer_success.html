@@ -1,0 +1,40 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<style>
+    .success-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 450px;
+        margin: 0 auto;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .success-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+    }
+    .btn {
+        padding: 10px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-block;
+        margin-top: 20px;
+    }
+    .btn-primary {
+        background: #3498db;
+        color: white;
+    }
+</style>
+
+<div class="success-card">
+    <div class="success-icon">✅</div>
+    <h2>Запись перенесена!</h2>
+    <p><strong>Старое время:</strong><br>{{ old_slot.date|date:"d.m.Y" }} в {{ old_slot.time_start|time:"H:i" }}</p>
+    <p><strong>Новое время:</strong><br>{{ new_slot.date|date:"d.m.Y" }} в {{ new_slot.time_start|time:"H:i" }}</p>
+    <p><strong>Врач:</strong> {{ new_slot.doctor.user.get_full_name }}</p>
+    <a href="{% url 'patient_appointments' %}" class="btn btn-primary">Мои записи</a>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<h1>📋 Записи пациентов на сегодня</h1>
+<div class="subtitle">{{ today|date:"d.m.Y" }}</div>
+<table>
+    <thead><tr><th>Время</th><th>Пациент</th><th>Телефон</th><th>Вид спорта</th><th></th></tr></thead>
+    <tbody>
+        {% for record in appointments %}
+        <tr>
+            <td>{{ record.slot.time_start|time:"H:i" }}</td>
+            <td>{{ record.patient.full_name }}</td>
+            <td>{{ record.patient.phone }}</td>
+            <td>{{ record.patient.sport_type }}</td>
+            <td><a href="{% url 'doctor_emc' record.patient.id %}" class="btn btn-primary btn-sm">Открыть ЭМК</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Нет записей на сегодня</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

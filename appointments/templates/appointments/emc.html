@@ -1,0 +1,131 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<style>
+    .patient-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .patient-card h3 {
+        font-size: 18px;
+        margin-bottom: 16px;
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 8px;
+        display: inline-block;
+    }
+    .patient-info {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+    .info-item {
+        background: #f8f9fa;
+        padding: 12px 20px;
+        border-radius: 12px;
+        flex: 1;
+        min-width: 150px;
+    }
+    .info-label {
+        font-size: 12px;
+        color: #7f8c8d;
+        margin-bottom: 4px;
+    }
+    .info-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    .protocol-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    .protocol-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .btn-sm {
+        padding: 4px 12px;
+        font-size: 12px;
+    }
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+    .btn {
+        padding: 8px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+    }
+    .btn-primary {
+        background: #3498db;
+        color: white;
+    }
+    .btn-secondary {
+        background: #95a5a6;
+        color: white;
+    }
+</style>
+
+<div class="patient-card">
+    <h3>👤 Карточка пациента</h3>
+    <div class="patient-info">
+        <div class="info-item">
+            <div class="info-label">ФИО</div>
+            <div class="info-value">{{ patient.full_name }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Телефон</div>
+            <div class="info-value">{{ patient.phone }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Вид спорта</div>
+            <div class="info-value">{{ patient.sport_type }}</div>
+        </div>
+    </div>
+</div>
+
+<h3>📋 Протоколы осмотров</h3>
+{% for protocol in protocols %}
+<div class="protocol-card">
+    <div class="protocol-header">
+        <span><strong>📅 {{ protocol.date|date:"d.m.Y H:i" }}</strong></span>
+        <span>👨‍⚕️ {{ protocol.doctor.user.get_full_name }}</span>
+    </div>
+    <p><strong>Жалобы:</strong> {{ protocol.complaints|default:"—" }}</p>
+    <p><strong>Анамнез:</strong> {{ protocol.anamnesis|default:"—" }}</p>
+    <p><strong>Диагноз:</strong> {{ protocol.diagnosis|default:"—" }}</p>
+    {% if protocol.conclusion %}
+        <p><strong>Заключение:</strong> 
+            {% if protocol.conclusion.result == 'admitted' %}
+                ✅ Допущен (до {{ protocol.conclusion.valid_until|date:"d.m.Y" }})
+            {% else %}
+                ❌ Не допущен
+            {% endif %}
+        </p>
+    {% else %}
+        <a href="{% url 'determine_status' protocol.id %}" class="btn btn-primary btn-sm">Сформировать заключение</a>
+    {% endif %}
+</div>
+{% empty %}
+<p>Нет протоколов осмотров</p>
+{% endfor %}
+
+<div class="form-actions">
+    <a href="{% url 'doctor_appointments' %}" class="btn btn-secondary">Назад</a>
+    <a href="{% url 'protocol_form' patient.id %}" class="btn btn-primary">Создать протокол</a>
+</div>
+{% endblock %}

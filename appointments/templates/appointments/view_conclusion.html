@@ -1,0 +1,121 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<style>
+    .conclusion-document {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 700px;
+        margin: 0 auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .conclusion-header {
+        text-align: center;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+    }
+    .conclusion-header h2 {
+        font-size: 22px;
+    }
+    .conclusion-result {
+        text-align: center;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 12px;
+    }
+    .result-admitted {
+        background: #dcfce7;
+    }
+    .result-not-admitted {
+        background: #fee2e2;
+    }
+    .result-text {
+        font-size: 20px;
+        font-weight: 700;
+    }
+    .conclusion-signature {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+    .signature-box {
+        text-align: center;
+    }
+    .signature-line {
+        width: 180px;
+        border-top: 1px solid #000;
+        margin-top: 30px;
+        margin-bottom: 8px;
+    }
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+    }
+    .btn {
+        padding: 10px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+    }
+    .btn-primary {
+        background: #3498db;
+        color: white;
+    }
+    .btn-secondary {
+        background: #95a5a6;
+        color: white;
+    }
+    @media print {
+        .form-actions {
+            display: none;
+        }
+        .conclusion-document {
+            box-shadow: none;
+            padding: 0;
+        }
+    }
+</style>
+
+<div class="conclusion-document">
+    <div class="conclusion-header">
+        <h2>МЕДИЦИНСКОЕ ЗАКЛЮЧЕНИЕ</h2>
+        <p>ГБУЗ «Иркутский областной врачебно-физкультурный диспансер»</p>
+    </div>
+
+    <div><strong>ФИО:</strong> {{ patient.full_name }}</div>
+    <div><strong>Вид спорта:</strong> {{ patient.sport_type }}</div>
+    <div><strong>Диагноз:</strong> {{ protocol.diagnosis }}</div>
+    <div><strong>Дата выдачи:</strong> {{ conclusion.issued_date|date:"d.m.Y" }}</div>
+    <div><strong>Срок действия:</strong> {% if conclusion.valid_until %}{{ conclusion.valid_until|date:"d.m.Y" }}{% else %}Не установлен{% endif %}</div>
+
+    <div class="conclusion-result {% if conclusion.result == 'admitted' %}result-admitted{% else %}result-not-admitted{% endif %}">
+        <div class="result-text">
+            {% if conclusion.result == 'admitted' %}✅ ДОПУЩЕН{% else %}❌ НЕ ДОПУЩЕН{% endif %}
+        </div>
+    </div>
+
+    <div class="conclusion-signature">
+        <div class="signature-box">
+            <div class="signature-line"></div>
+            <div>Подпись врача</div>
+            <div>{{ protocol.doctor.user.get_full_name }}</div>
+        </div>
+        <div class="signature-box">
+            <div class="signature-line"></div>
+            <div>М.П.</div>
+        </div>
+    </div>
+</div>
+
+<div class="form-actions">
+    <a href="{% url 'doctor_emc' patient.id %}" class="btn btn-secondary">Назад к ЭМК</a>
+    <button onclick="window.print()" class="btn btn-primary">Печать заключения</button>
+</div>
+{% endblock %}

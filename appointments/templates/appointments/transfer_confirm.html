@@ -1,0 +1,18 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>📱 Подтверждение переноса</h2>
+    <div style="background:#f8fafc; padding:16px; border-radius:12px; margin:20px 0;">
+        <p><strong>Старая запись:</strong> {{ old_slot.date|date:"d.m.Y" }} {{ old_slot.time_start|time:"H:i" }}<br>{{ old_slot.doctor.user.get_full_name }}</p>
+        <p><strong>Новая запись:</strong> {{ new_slot.date|date:"d.m.Y" }} {{ new_slot.time_start|time:"H:i" }}<br>{{ new_slot.doctor.user.get_full_name }}</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group"><input type="text" name="code" class="form-input" placeholder="Код из SMS" maxlength="6" autofocus required></div>
+        <div class="form-actions">
+            <a href="{% url 'patient_appointments' %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">Подтвердить перенос</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
